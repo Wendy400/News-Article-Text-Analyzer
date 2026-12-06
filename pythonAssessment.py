@@ -101,18 +101,14 @@ def calculate_average_word_length(text):
 
 def count_paragraphs(text):
     """Return the number of paragraphs (non-empty lines) as an int."""
-    count = 0
+    # strip() removes extra blank space at the start and end of the text.
+    # re.split(r"\n\s*\n", ...) cuts the text wherever a blank line appears,
+    # so each piece is one paragraph.
+    paragraphs = re.split(r"\n\s*\n", text.strip())
 
-    # text.split("\n") breaks the text into a list of lines.
-    # "\n" is the newline character (what Enter inserts).
-    for line in text.split("\n"):
-        # .strip() removes spaces and blank space from both ends.
-        # If something is left, the line has real text, so it's a paragraph.
-        # Blank lines between paragraphs are skipped.
-        if line.strip() != "":
-            count = count + 1
-
-    return count
+    # len() gives the number of paragraphs. Empty text splits into one
+    # empty piece, so it returns 1.
+    return len(paragraphs)
 
 
 def count_sentences(text):
@@ -131,6 +127,8 @@ def count_sentences(text):
         if sentence.strip() != "":
             count = count + 1
 
+    if count == 0:
+        return 1
     return count
 
 
